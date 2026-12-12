@@ -3,8 +3,13 @@ from anthropic.types import Message
 
 
 class Claude:
-    def __init__(self, model: str):
-        self.client = Anthropic()
+    def __init__(
+        self,
+        model: str,
+        api_key: str | None = None,
+        base_url: str | None = None,
+    ):
+        self.client = Anthropic(api_key=api_key, base_url=base_url)
         self.model = model
 
     def add_user_message(self, messages: list, message):
@@ -45,8 +50,10 @@ class Claude:
             "max_tokens": 8000,
             "messages": messages,
             "temperature": temperature,
-            "stop_sequences": stop_sequences,
         }
+
+        if stop_sequences:
+            params["stop_sequences"] = stop_sequences
 
         if thinking:
             params["thinking"] = {
