@@ -1,20 +1,31 @@
 # MCP Chat
 
-MCP Chat is a command-line interface application that enables interactive chat capabilities with AI models through the Anthropic API. The application supports document retrieval, command-based prompts, and extensible tool integrations via the MCP (Model Context Protocol) architecture.
+MCP Chat is a command-line interface application that enables interactive chat capabilities with AI models through the Anthropic API (supporting both Anthropic Claude models and DeepSeek models via DeepSeek's Anthropic-compatible endpoint). The application supports document retrieval, command-based prompts, and extensible tool integrations via the MCP (Model Context Protocol) architecture.
 
 ## Prerequisites
 
 - Python 3.10 to 3.13
-- Anthropic API Key
+- Anthropic API Key (for `main.py`) or DeepSeek API Key (for `main_deepseek.py`)
 
 ## Setup
 
 ### Step 1: Configure the environment variables
 
-1. Create or edit the `.env` file in the project root and verify that the following variables are set correctly:
+1. Create or edit the `.env` file in the project root (or export them in your shell environment) and set the variables for the provider you want to use:
 
-```
+For **Anthropic Claude** (`main.py`):
+
+```env
+CLAUDE_MODEL="claude-sonnet-4-0"
 ANTHROPIC_API_KEY=""  # Enter your Anthropic API secret key
+```
+
+For **DeepSeek** (`main_deepseek.py`):
+
+```env
+DEEPSEEK_API_KEY=""  # Enter your DeepSeek API secret key
+DEEPSEEK_MODEL="deepseek-flash"  # Optional: defaults to "deepseek-flash" (also supports "deepseek-v4-pro")
+# DEEPSEEK_ANTHROPIC_BASE_URL="https://api.deepseek.com/anthropic"  # Optional override
 ```
 
 ### Step 2: Install dependencies
@@ -45,7 +56,11 @@ uv pip install -e .
 4. Run the project
 
 ```bash
+# Run with Anthropic Claude
 uv run main.py
+
+# Or run with DeepSeek
+uv run main_deepseek.py
 ```
 
 #### Option 2: Setup without uv
@@ -66,7 +81,11 @@ pip install "anthropic<1" python-dotenv prompt-toolkit "mcp[cli]>=1.8.0,<2" "cer
 3. Run the project
 
 ```bash
+# Run with Anthropic Claude
 python main.py
+
+# Or run with DeepSeek
+python main_deepseek.py
 ```
 
 ## Usage
