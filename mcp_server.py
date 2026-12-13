@@ -25,7 +25,7 @@ docs = {
 from pydantic import Field
 from mcp.server.fastmcp.prompts import base
 
-
+# 定义 MCP 工具 
 @mcp.tool(
     name="read_doc_contents",
     description="Read the contents of a document and return it as a string.",
@@ -58,11 +58,13 @@ def edit_document(
     docs[doc_id] = docs[doc_id].replace(old_str, new_str)
 
 
+# 定义 MCP 资源
+# Direct Resources
 @mcp.resource("docs://documents", mime_type="application/json")
 def list_docs() -> list[str]:
     return list(docs.keys())
 
-
+# Templated Resources
 @mcp.resource("docs://documents/{doc_id}", mime_type="text/plain")
 def fetch_doc(doc_id: str) -> str:
     if doc_id not in docs:
