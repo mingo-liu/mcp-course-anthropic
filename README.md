@@ -112,6 +112,15 @@ Use the / prefix to execute commands defined in the MCP server:
 
 Commands will auto-complete when you press Tab.
 
+## MCP Prompt
+
+Using `> /format report.pdf` as an example, executing an MCP prompt involves **3 LLM calls** in a standard flow:
+
+1. **Fetch Prompt Template (0 LLM calls)**: The client detects the `/` command and calls `get_prompt` on the MCP server. The returned `format` prompt only injects the document ID (`report.pdf`) without its contents, and instructs the model to edit the document via `edit_document` before returning the final version.
+2. **1st LLM Call (Read Document)**: Since `edit_document` requires an exact match for `old_str`, the model first returns `tool_use` to call `read_doc_contents("report.pdf")`. The client fetches the original text from the MCP server and appends it to the conversation.
+3. **2nd LLM Call (Persist Edit)**: The model rewrites the content into Markdown and returns `tool_use` to call `edit_document`, persisting the updated content back to `docs` on the MCP server (rather than merely printing it in the chat).
+4. **3rd LLM Call (Final Response)**: After receiving the successful `tool_result`, the model outputs the final Markdown version of the document (`stop_reason == "end_turn"`), ending the loop.
+
 ## Development
 
 ### Adding New Documents
